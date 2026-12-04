@@ -87,6 +87,8 @@ endfunction()
 
 option(HOOKLIB_BUILD_EXAMPLES "Build hooklib examples" OFF)
 if(HOOKLIB_BUILD_EXAMPLES)
+	add_library(hooklib_console_example SHARED examples/00_console_redirection.cpp)
+	target_link_libraries(hooklib_console_example PRIVATE hooklib::hooklib)
 	add_executable(hooklib_runtime_example examples/01_runtime_function_loading.cpp)
 	target_link_libraries(hooklib_runtime_example PRIVATE hooklib::hooklib)
 	add_library(hooklib_example SHARED examples/02_win32_api_hooking.cpp)

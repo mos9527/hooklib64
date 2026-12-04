@@ -40,7 +40,10 @@ Similarly, Use `Visual Studio 18 2026` for VS2026.
 
 ## Usage
 
-See [Examples](./examples) for usage tutorials.
+See [Examples](./examples) for usage tutorials. [00_console_redirection.cpp](./examples/00_console_redirection.cpp) builds `hooklib_console_example.dll`, which redirects its C runtime's `stdout` and `stderr` without installing hooks:
+
+- By default, it opens a console for a GUI host that has none and prints a hint about file logging.
+- Set `HOOKLIB_DEMO_LOGFILE` before launching the host (PowerShell: `$env:HOOKLIB_DEMO_LOGFILE = '1'`) to append both streams to `%APPDATA%\hooklib-demo.log` instead. The variable is a switch, not a filename. File mode never opens a console.
 
 ## DLL Proxies
 
